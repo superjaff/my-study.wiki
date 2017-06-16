@@ -1,0 +1,1 @@
+* How to setup HDMI as default display?
