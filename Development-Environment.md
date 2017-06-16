@@ -1,1 +1,1 @@
-*[[OpenLDAP (Lightweight Directory Access Protocol)|OpenLDAP]]
+* [[OpenLDAP (Lightweight Directory Access Protocol)|OpenLDAP]]
