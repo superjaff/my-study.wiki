@@ -3,3 +3,4 @@
 => setenv mmcargs 'setenv bootargs console=ttymxc0,115200 root=/dev/mmcblk2p2 rootwait rw video=mxcfb0:dev=hdmi,1920x1080M@60,if=RGB24'
 => saveenv
 ```
+* [[How to build yocto project for i.MX6?|Build yocto project for i.MX6]]
