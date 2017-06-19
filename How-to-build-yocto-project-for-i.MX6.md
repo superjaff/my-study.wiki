@@ -30,7 +30,7 @@ Step 4-1. Restarting a build environment
 ```
 $ source setup-environment build-wayland
 ```
-Step 5: Flashing an SD card image
+Step 5. Flashing an SD card image
 ```
 $ cd tmp/deploy/images/imx6qsabresd
 $ sudo dd if=fsl-image-qt5-imx6qsabresd-20170619031848.rootfs.sdcard of=/dev/sdc bs=1M && sync
