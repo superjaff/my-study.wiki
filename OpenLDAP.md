@@ -1,6 +1,57 @@
-1. Install OpenLDAP.
+Step 1. Install OpenLDAP.
 ```
-    sudo apt-get install slapd ldap-utils
+$ sudo apt-get install slapd ldap-utils
+```
+Step 2. Setup OpenLADP Server
+```
+$ sudo dpkg-reconfigure slapd
+
+Omit OpenLDAP server configuration? No
+DNS domain name: superjaff.blog.tw
+Organization name: superjaff.blog.tw
+Administrator password: *******
+Confirm password: *******
+Database backend to use: HDB
+Do you want the database to be removed when slapd is purged? No
+Move old database? Yes
+Allow LDAPv2 protocol? No
+
+$ sudo vi /etc/ldap/ldap.conf
+
+BASE dc=superjaff,dc=blog,dc=tw
+URI ldap://192.168.1.10
+
+$ sudo ldapsearch -x
+
+# extended LDIF
+#
+# LDAPv3
+# base <dc=superjaff,dc=blog,dc=tw> (default) with scope subtree
+# filter: (objectclass=*)
+# requesting: ALL
+#
+
+# superjaff.blog.tw
+dn: dc=superjaff,dc=blog,dc=tw
+objectClass: top
+objectClass: dcObject
+objectClass: organization
+o: superjaff.blog.tw
+dc: superjaff
+
+# admin, superjaff.blog.tw
+dn: cn=admin,dc=superjaff,dc=blog,dc=tw
+objectClass: simpleSecurityObject
+objectClass: organizationalRole
+cn: admin
+description: LDAP administrator
+
+# search result
+search: 2
+result: 0 Success
+
+# numResponses: 3
+# numEntries: 2
 ```
 ***
 Reference List:
