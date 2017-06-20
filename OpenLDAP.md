@@ -1,4 +1,4 @@
-Step 1. Install OpenLDAP.
+Step 1. Install OpenLDAP Server.
 ```
 $ sudo apt-get install slapd ldap-utils
 ```
@@ -110,7 +110,48 @@ adding new entry "uid=jeff,ou=people,dc=suerpjaff,dc=blog,dc=tw"
 $ sudo ldappasswd -x -D cn=admin,dc=suerpjaff,dc=blog,dc=tw -W -S uid=jeff,ou=people,dc=suerpjaff,dc=blog,dc=tw
 $ ldapsearch -x uid=jeff
 ```
+Step 5. Install OpenLDAP Client.
+```
+$ sudo aptitude install -y libnss-ldap nscd
 
+LDAP server Uniform Resource Identifier: ldap://192.168.1.10:389
+Distinguished name of the search base: dc=superjaff,dc=blog,dc=tw
+LDAP version to use: 3
+Make local root Database admin: No
+Does the LDAP database require login? No
+```
+Step 6. Setup OpenLDAP Client
+```
+$ sudo vi /etc/nsswitch.conf
+
+passwd:         compat ldap
+group:          compat ldap
+
+$ sudo systemctl restart nscd.service
+```
+Step 7. Setup PAM
+```
+$ sudo vi /etc/pam.d/common-account
+
+account sufficient    pam_unix.so
+account required      pam_ldap.so
+
+$ sudo vi /etc/pam.d/common-password
+
+password sufficient  pam_unix.so nullok obscure md5
+password required    pam_ldap.so use_first_pass
+
+$ sudo vi /etc/pam.d/common-session
+
+session required     pam_unix.so
+session required     pam_mkhomedir.so skel=/etc/skel/ umask=0022
+
+$ sudo vi /etc/pam.d/common-auth
+
+auth [success=1 default=ignore] pam_unix.so nullok_secure
+auth required pam_ldap.so use_first_pass
+auth required pam_permit.so 
+```
 ***
 Reference List:
 * [Ubuntu Linux 安裝 LDAP Server](https://blog.gtwang.org/linux/ubuntu-ldap-server/)
