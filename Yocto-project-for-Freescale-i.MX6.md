@@ -4,3 +4,4 @@
 => saveenv
 ```
 * [[How to build yocto project for i.MX6?|Build yocto project for i.MX6]]
+* [[How to build QT5' SDK for i.MX6?|Build QT5' SDK for i.MX6]]
