@@ -77,6 +77,40 @@ Closing DB...
 $ ldapsearch -x ou=people
 $ ldapsearch -x ou=group 
 ```
+Step 4. Add a new user
+```
+$ vi user.ldif
+
+dn: cn=jeff,ou=group,dc=suerpjaff,dc=blog,dc=tw
+cn: jeff
+gidNumber: 10000
+objectClass: top
+objectClass: posixGroup
+
+dn: uid=jeff,ou=people,dc=suerpjaff,dc=blogspot,dc=tw
+uid: jeff
+uidNumber: 10000
+gidNumber: 10000
+cn: jeff
+sn: huang
+objectClass: top
+objectClass: person
+objectClass: posixAccount
+objectClass: shadowAccount
+loginShell: /bin/bash
+homeDirectory: /home/jeff
+
+$ sudo ldapadd -c -x -D cn=admin,dc=suerpjaff,dc=blog,dc=tw -W -f user.ldif
+
+Enter LDAP Password:
+adding new entry "cn=jeff,ou=group,dc=suerpjaff,dc=blog,dc=tw"
+
+adding new entry "uid=jeff,ou=people,dc=suerpjaff,dc=blog,dc=tw"
+
+$ sudo ldappasswd -x -D cn=admin,dc=suerpjaff,dc=blog,dc=tw -W -S uid=jeff,ou=people,dc=suerpjaff,dc=blog,dc=tw
+$ ldapsearch -x uid=jeff
+```
+
 ***
 Reference List:
 * [Ubuntu Linux 安裝 LDAP Server](https://blog.gtwang.org/linux/ubuntu-ldap-server/)
