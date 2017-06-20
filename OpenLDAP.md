@@ -53,6 +53,30 @@ result: 0 Success
 # numResponses: 3
 # numEntries: 2
 ```
+Step 3. Create people and group
+```
+$ vi ou.ldif
+
+dn: ou=People,dc=superjaff,dc=blog,dc=tw
+ou: People
+objectClass: organizationalUnit
+
+dn: ou=Group,dc=superjaff,dc=blog,dc=tw
+ou: Group
+objectClass: organizationalUnit
+
+$ sudo systemctl stop slapd.service
+$ sudo slapadd -c -v -l ou.ldif
+$ sudo systemctl start slapd.service
+
+added: "ou=People,dc=superjaff,dc=blog,dc=tw" (00000003)
+added: "ou=Group,dc=suerpjaff,dc=blog,dc=tw" (00000004)
+_#################### 100.00% eta   none elapsed            none fast!
+Closing DB...
+
+$ ldapsearch -x ou=people
+$ ldapsearch -x ou=group 
+```
 ***
 Reference List:
 * [Ubuntu Linux 安裝 LDAP Server](https://blog.gtwang.org/linux/ubuntu-ldap-server/)
