@@ -4,7 +4,7 @@ $ sudo docker images
 ```
 * Search docker images
 ```
-$ sudo docker search [keyword]
+$ sudo docker search [KEYWORD]
 ```
 ***
 Reference List:
