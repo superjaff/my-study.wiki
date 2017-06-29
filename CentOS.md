@@ -11,9 +11,13 @@ $ yum search [KEYWORD]
 * Docker
     1. Install Docker
     ```
-    $ sudo yum install docker
+    $ sudo yum install docker 
+    $ sudo yum install docker --disablerepo=extras # optional: without CentOS-Extras
     $ sudo service docker start
     $ sudo chkconfig docker on
+
+    $ sudo systemctl start docker
+    $ sudo systemctl enable docker
     ```
     2. 
 ***
