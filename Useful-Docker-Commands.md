@@ -6,6 +6,12 @@ $ sudo docker images
 ```
 $ sudo docker search [KEYWORD]
 ```
+* Delete image
+```
+$ sudo docker rmi <image-id>
+$ sudo docker rmi -f <image-id>
+$ sudo docker rmi <image-name>:<tag>
+```
 * Pull an image
 ```
 $ sudo docker pull NAME[:TAG]
