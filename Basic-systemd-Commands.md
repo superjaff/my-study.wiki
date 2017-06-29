@@ -6,7 +6,7 @@ $systemctl enable xxx.service  #設定開機啟動xxx.service
 $systemctl disable xxx.service #設定開始不啟動xxx.service
 $systemctl stop xxx.service    #立即停止xxx.service
 $systemctl start xxx.service   #立即啟動xxx.service
-$sytemctl status xxx.service  #查詢xxx.serivce目前的狀態
+$sytemctl status xxx.service   #查詢xxx.serivce目前的狀態
 
 $systemctl --list-units [--type=[service|socket|path]   #依不同類型查詢啟動中的服務
 $systemctl is-enabled sshd                              #查詢服務是否設定開機啟動
