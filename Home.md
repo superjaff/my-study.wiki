@@ -23,3 +23,12 @@ nmcli con
 nmcli con down id 'nixcraft_5G'
 nmcli con up id 'nixcraft_5G'
 ```
+* HowTo: UNIX / Linux Convert DOS Newlines CR-LF to Unix/Linux Format
+```
+$ dos2unix -b myfile.txt                            # Convert DOS file to UNIX format
+$ unix2dos -b myfile.txt                            # Convert UNIX file to DOS format
+$ tr -d '\r' < input.file > output.file             # Convert Dos TO Unix Using tr Command
+$ perl -pi -e 's/\r\n/\n/g' input.file              # Convert Dos TO Unix Using Perl One Liner
+$ sed 's/$'"/`echo \\\r`/" input.txt > output.txt   # Convert UNIX to DOS format using sed command
+$ sed 's/^M$//' input.txt > output.txt              # Convert DOS newlines (CR/LF) to Unix format using sed command
+```
