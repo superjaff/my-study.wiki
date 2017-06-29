@@ -11,6 +11,8 @@ $ sudo docker search [KEYWORD]
 $ sudo docker rmi <image-id>
 $ sudo docker rmi -f <image-id>
 $ sudo docker rmi <image-name>:<tag>
+$ sudo docker rmi $(docker images -q)                    # Delete all images
+$ sudo docker rmi $(docker images -f dangling=true -q)   # Delete dangling images
 ```
 * Pull an image
 ```
@@ -42,3 +44,4 @@ $ sudo gpasswd -a $USER docker    # needs to log out/in to activate the changes 
 Reference List:
 * [Docker —— 從入門到實踐](https://philipzheng.gitbooks.io/docker_practice/content/)
 * [HariSekhon/pytools](https://github.com/HariSekhon/pytools)
+* [Docker tips](https://coderwall.com/p/hos1va/docker-tips)
