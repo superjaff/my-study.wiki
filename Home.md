@@ -7,4 +7,11 @@ Welcome to the my-study wiki!
 ```
 $ sudo dhclient -r eth0
 $ sudo dhclient eth0
+### Other options in Linux to renew dhcp ###
+$ ifdown eth0
+$ ifup eth0
+### RHEL/CentOS/Fedora specific command ###
+$ /etc/init.d/network restart
+### Debian / Ubuntu Linux specific command ###
+$ /etc/init.d/networking restart
 ```
