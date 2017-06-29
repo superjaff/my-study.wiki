@@ -14,3 +14,6 @@ $ sudo yum install docker
 $ sudo service docker start
 $ sudo chkconfig docker on
 ```
+***
+Reference List:
+* [CentOS 系列安裝 Docker](https://philipzheng.gitbooks.io/docker_practice/content/install/centos.html)
