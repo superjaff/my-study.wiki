@@ -1,10 +1,16 @@
 * yum
 ```
-$yum update -y               #update packages
-$yum install [PACKAGE_NAME]
-$yum check-update
-$yum remove [PACKAGE_NAME]
+$ yum update -y               #update packages
+$ yum install [PACKAGE_NAME]
+$ yum check-update
+$ yum remove [PACKAGE_NAME]
 
-$yum provides [PACKAGE_NAME]
-$yum search [KEYWORD]
+$ yum provides [PACKAGE_NAME]
+$ yum search [KEYWORD]
+```
+* Docker
+```
+$ sudo yum install docker
+$ sudo service docker start
+$ sudo chkconfig docker on
 ```
