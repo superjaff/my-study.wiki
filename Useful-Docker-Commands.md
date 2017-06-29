@@ -6,6 +6,10 @@ $ sudo docker images
 ```
 $ sudo docker search [KEYWORD]
 ```
+* Pull an image
+```
+$ sudo docker pull NAME[:TAG]
+```
 * Manage Docker as a non-root user
 ```
 $ sudo groupadd docker            # optional: the docker group if it doesn't already exist
