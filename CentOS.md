@@ -9,11 +9,13 @@ $ yum provides [PACKAGE_NAME]
 $ yum search [KEYWORD]
 ```
 * Docker
-```
-$ sudo yum install docker
-$ sudo service docker start
-$ sudo chkconfig docker on
-```
+    1. Install Docker
+    ```
+    $ sudo yum install docker
+    $ sudo service docker start
+    $ sudo chkconfig docker on
+    ```
+    2. 
 ***
 Reference List:
 * [CentOS 系列安裝 Docker](https://philipzheng.gitbooks.io/docker_practice/content/install/centos.html)
