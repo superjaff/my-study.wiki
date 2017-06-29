@@ -3,8 +3,8 @@
   Login via ssh as **docker** user with **tcuser** password. Then just run **sudo su root**.
 * How to export & import a docker image?
 ```
-docker save kitematic/hello-world-nginx:latest | gzip -c > hello-world-nginx.tgz
-docker load < hello-world-nginx.tgz
+$ docker save kitematic/hello-world-nginx:latest | gzip -c > hello-world-nginx.tgz
+$ docker load < hello-world-nginx.tgz
 ```
 ***
 Reference List:
