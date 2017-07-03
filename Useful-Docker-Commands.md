@@ -1,3 +1,8 @@
+* How to start a docker container as daemon process?
+```
+$ docker run --name <name> -d <image> /bin/sh -c "while true; do ping 8.8.8.8; done"
+$ docker exec -it <name> /bin/bash
+```
 * List all docker images
 ```
 $ sudo docker images
