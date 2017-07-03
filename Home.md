@@ -32,3 +32,7 @@ $ perl -pi -e 's/\r\n/\n/g' input.file              # Convert Dos TO Unix Using 
 $ sed 's/$'"/`echo \\\r`/" input.txt > output.txt   # Convert UNIX to DOS format using sed command
 $ sed 's/^M$//' input.txt > output.txt              # Convert DOS newlines (CR/LF) to Unix format using sed command
 ```
+* How do I grant sudo privileges to an existing user?
+```
+$ sudo usermod -a -G sudo <username>
+```
