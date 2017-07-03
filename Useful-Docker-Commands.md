@@ -47,6 +47,7 @@ $ sudo gpasswd -a $USER docker    # needs to log out/in to activate the changes 
 ```
 * Using Volumes with Docker can Cause Problems with SELinux
 ```
+$ docker run -it -v <host/to/path>:<container/to/path>:z <image> /bin/bash
 ```
 ***
 Reference List:
