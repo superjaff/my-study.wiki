@@ -23,6 +23,16 @@ $ sudo docker rmi $(docker images -f dangling=true -q)   # Delete dangling image
 ```
 $ sudo docker pull NAME[:TAG]
 ```
+* Import & export docker container.
+```
+$ sudo docker export <container-id> > export.tar
+$ cat export.tar | sudo docker import - <image-name>:<tag>
+```
+* Save & load docker image.
+```
+$ sudo docker save -o image.tar <image-name>:<tag>
+$ sudo docker load --input image.tar
+```
 * How can I find docker image with specific tag in docker registry in docker command line?
 ```
 #!/bin/sh
