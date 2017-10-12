@@ -43,3 +43,4 @@ $rm -rf .git/rebase-apply
 ***
 Reference List:
 * [How to set up a GIT repository locally?](https://linuxprograms.wordpress.com/2010/05/10/how-to-set-up-a-git-repository-locally/)
+* [It looks like git-am is in progress. Cannot rebase.](http://lamb-mei.com/550/git-git-am-%E6%9B%B4%E6%96%B0%E9%8C%AF%E8%AA%A4%E8%99%95%E7%90%86%E6%96%B9%E5%BC%8F/)
